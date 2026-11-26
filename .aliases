@@ -31,3 +31,13 @@ alias gs='git status'
 alias gsh='git show --stat'
 
 #alias awsume="source _awsume"
+bwu() {
+  local session
+  session=$(bw unlock --raw)
+  if [ -n "$session" ]; then
+    export BW_SESSION="$session"
+    echo "Bitwarden unlocked!"
+  else
+    echo "Unlock failed."
+  fi
+}
