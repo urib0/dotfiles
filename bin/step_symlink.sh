@@ -15,11 +15,8 @@ fi
 if ! [ -f ".nanorc" ]; then
   ln -s ./dotfiles/.nanorc .
 fi
-if ! [ -d ".config/powerline-shell" ]; then
-  mkdir -p .config/powerline-shell
-  cd .config/powerline-shell
-  ln -s ~/dotfiles/powerline-shell/config.json .
-  cd ~
+if ! [ -e ".zshrc" ]; then
+  ln -s ./dotfiles/.zshrc .
 fi
 source .bash_profile
 cd $HOMEDIR
